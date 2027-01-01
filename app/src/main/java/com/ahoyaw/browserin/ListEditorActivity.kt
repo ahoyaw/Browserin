@@ -22,7 +22,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.DateFormat
 import java.util.Date
 
-/** Editor daftar filter (mode "filters"), aturan pengguna (mode "rules"), dan daftar putih (mode "white"). */
+/** Editor daftar filter (mode "filters"), aturan pengguna (mode "rules"), dan pengecualian hapus data (mode "white"). */
 class ListEditorActivity : AppCompatActivity() {
     private class Row(val title: String, val sub: String, val key: String, val value: String)
 
@@ -52,7 +52,7 @@ class ListEditorActivity : AppCompatActivity() {
         setContentView(R.layout.activity_list_editor)
         setSupportActionBar(findViewById<MaterialToolbar>(R.id.toolbar))
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        title = if (white) "Daftar putih" else if (filters) "Daftar filter" else "Aturan saya"
+        title = if (white) "Pengecualian hapus data" else if (filters) "Daftar filter" else "Aturan saya"
 
         empty = findViewById(R.id.tvEditorEmpty)
         empty.text = if (white) "Belum ada situs" else if (filters) "Belum ada daftar filter" else "Belum ada aturan"
@@ -296,7 +296,7 @@ class ListEditorActivity : AppCompatActivity() {
 
     private fun confirmDelete(r: Row) {
         MaterialAlertDialogBuilder(this)
-            .setTitle(if (white) "Hapus dari daftar putih?" else if (filters) "Hapus daftar ini?" else "Hapus aturan ini?")
+            .setTitle(if (white) "Hapus pengecualian ini?" else if (filters) "Hapus daftar ini?" else "Hapus aturan ini?")
             .setMessage(r.title + "\n" + r.sub)
             .setPositiveButton("Hapus") { _, _ ->
                 if (white) {

@@ -2,7 +2,7 @@ package com.ahoyaw.browserin
 
 import java.net.IDN
 
-/** Daftar putih situs. Entri "*.domain" mencakup subdomain. */
+/** Pengecualian hapus data per situs. Entri "*.domain" mencakup subdomain. */
 object Whitelist {
     private val valid = Regex("([a-z0-9_-]+\\.)+[a-z0-9-]+")
 

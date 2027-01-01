@@ -189,7 +189,7 @@ object SiteData {
         cm.flush()
     }
 
-    /** Hapus cookie dan penyimpanan semua situs, kecuali situs di keepSites dan host di daftar putih. */
+    /** Hapus cookie dan penyimpanan semua situs, kecuali situs di keepSites dan host di pengecualian hapus data. */
     fun clear(ctx: Context, keepSites: Set<String>, white: List<String>, cookies: Boolean, storage: Boolean) {
         val ws = WebStorage.getInstance()
         val cm = CookieManager.getInstance()
@@ -205,7 +205,7 @@ object SiteData {
         }
         fun isProtected(host: String) =
             host.isNotEmpty() && (SiteRules.site(host) in keepSites || Whitelist.matches(host, white))
-        // Situs yang memuat entri daftar putih dihapus per host.
+        // Situs yang memuat entri pengecualian hapus data dihapus per host.
         val partial = white.mapTo(HashSet()) { SiteRules.site(it.removePrefix("*.")) }
         cm.flush()
         val app = ctx.applicationContext

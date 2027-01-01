@@ -319,7 +319,7 @@
         <Preference
             android:key="whitelist"
             android:summary="Situs yang cookie dan penyimpanannya dipertahankan saat data dihapus."
-            android:title="Daftar putih" />
+            android:title="Pengecualian hapus data" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
             android:key="block_screenshots"
