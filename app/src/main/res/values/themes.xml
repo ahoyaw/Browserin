@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ShapeSmall" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+    <style name="ShapeMedium" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+    <style name="ShapeTopRound" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">28dp</item>
+        <item name="cornerSizeTopRight">28dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="BottomSheetStyle" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeTopRound</item>
+    </style>
+    <style name="BottomSheetDialogTheme" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/BottomSheetStyle</item>
+    </style>
+    <style name="AlertTheme" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="shapeAppearanceMediumComponent">@style/ShapeMedium</item>
+    </style>
+
+    <style name="Theme.Browserin" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="android:colorBackground">@color/surface</item>
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_bars</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeSmall</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeMedium</item>
+        <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme</item>
+        <item name="materialAlertDialogTheme">@style/AlertTheme</item>
+    </style>
+
+    <style name="Theme.Browserin.Dialog" parent="Theme.Browserin">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@color/surface</item>
+    </style>
+
+    <style name="BottomSheetStyle.Incognito" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="backgroundTint">@color/inc_surface</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeTopRound</item>
+    </style>
+    <style name="BottomSheetDialogTheme.Incognito" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/BottomSheetStyle.Incognito</item>
+        <item name="colorSurface">@color/inc_surface</item>
+        <item name="colorOnSurface">@color/inc_on_surface</item>
+        <item name="colorPrimary">@color/inc_primary</item>
+        <item name="colorOnPrimary">@color/inc_on_primary</item>
+        <item name="android:textColorPrimary">@color/inc_on_surface</item>
+        <item name="android:textColorSecondary">#9AA0AB</item>
+    </style>
+    <style name="AlertTheme.Incognito" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="shapeAppearanceMediumComponent">@style/ShapeMedium</item>
+        <item name="colorSurface">@color/inc_container</item>
+        <item name="colorOnSurface">@color/inc_on_surface</item>
+        <item name="colorPrimary">@color/inc_primary</item>
+        <item name="colorOnPrimary">@color/inc_on_primary</item>
+        <item name="android:textColorPrimary">@color/inc_on_surface</item>
+        <item name="android:textColorSecondary">#9AA0AB</item>
+    </style>
+    <style name="Theme.Browserin.Incognito" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/inc_primary</item>
+        <item name="colorOnPrimary">@color/inc_on_primary</item>
+        <item name="colorSecondary">@color/inc_primary</item>
+        <item name="colorSurface">@color/inc_surface</item>
+        <item name="colorOnSurface">@color/inc_on_surface</item>
+        <item name="android:colorBackground">@color/inc_surface</item>
+        <item name="android:textColorPrimary">@color/inc_on_surface</item>
+        <item name="android:textColorSecondary">#9AA0AB</item>
+        <item name="colorControlNormal">@color/inc_on_surface</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeSmall</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeMedium</item>
+        <item name="bottomSheetDialogTheme">@style/BottomSheetDialogTheme.Incognito</item>
+        <item name="materialAlertDialogTheme">@style/AlertTheme.Incognito</item>
+    </style>
+</resources>

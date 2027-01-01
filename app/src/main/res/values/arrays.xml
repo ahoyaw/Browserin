@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="level_entries">
+        <item>Mati</item>
+        <item>Nyala</item>
+    </string-array>
+    <string-array name="level_values">
+        <item>0</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="referrer_entries">
+        <item>Tanpa Referer</item>
+        <item>Hanya situs yang sama</item>
+        <item>Hanya asal situs</item>
+        <item>Bawaan browser</item>
+    </string-array>
+    <string-array name="referrer_values">
+        <item>no-referrer</item>
+        <item>same-origin</item>
+        <item>strict-origin</item>
+        <item>strict-origin-when-cross-origin</item>
+    </string-array>
+    <string-array name="search_entries">
+        <item>Google</item>
+        <item>Bing</item>
+        <item>DuckDuckGo</item>
+        <item>Brave Search</item>
+    </string-array>
+    <string-array name="search_values">
+        <item>google</item>
+        <item>bing</item>
+        <item>duckduckgo</item>
+        <item>brave</item>
+    </string-array>
+    <string-array name="search_private_entries">
+        <item>Sama seperti tab biasa</item>
+        <item>Google</item>
+        <item>Bing</item>
+        <item>DuckDuckGo</item>
+        <item>Brave Search</item>
+    </string-array>
+    <string-array name="search_private_values">
+        <item>same</item>
+        <item>google</item>
+        <item>bing</item>
+        <item>duckduckgo</item>
+        <item>brave</item>
+    </string-array>
+    <string-array name="dns_entries">
+        <item>Mati (DNS sistem)</item>
+        <item>AdGuard Unfiltered DoH</item>
+        <item>Cloudflare DoH</item>
+        <item>Google DoH</item>
+        <item>Quad9 DoH</item>
+        <item>Kustom</item>
+    </string-array>
+    <string-array name="dns_values">
+        <item>off</item>
+        <item>adguard</item>
+        <item>cloudflare</item>
+        <item>google</item>
+        <item>quad9</item>
+        <item>custom</item>
+    </string-array>
+    <string-array name="openapp_entries">
+        <item>Tanya dulu</item>
+        <item>Nonaktif</item>
+    </string-array>
+    <string-array name="openapp_values">
+        <item>ask</item>
+        <item>off</item>
+    </string-array>
+</resources>

@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceScreen
+        android:key="s_general"
+        android:summary="Mesin pencari, mode samaran, unduhan"
+        android:title="Umum"
+        app:icon="@drawable/ic_search">
+        <PreferenceCategory
+            android:title="Penelusuran"
+            app:iconSpaceReserved="false">
+        <ListPreference
+            android:defaultValue="google"
+            android:key="search_engine"
+            android:title="Mesin pencari"
+            app:entries="@array/search_entries"
+            app:entryValues="@array/search_values"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            android:defaultValue="same"
+            android:key="search_engine_private"
+            android:title="Mesin pencari mode samaran"
+            app:entries="@array/search_private_entries"
+            app:entryValues="@array/search_private_values"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="search_suggestions"
+            android:summary="Tampilkan saran pencarian saat mengetik di kolom alamat."
+            android:title="Aktifkan saran penelusuran" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="search_new_tab"
+            android:summary="Situs dari halaman hasil pencarian dibuka di tab baru."
+            android:title="Buka hasil pencarian di tab baru" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="Perilaku"
+            app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="start_home"
+            android:summary="Nyala: tampilkan beranda saat browser dibuka kembali. Mati: buka di posisi tab terakhir."
+            android:title="Buka beranda saat mulai" />
+        <ListPreference
+            android:defaultValue="ask"
+            android:key="open_in_app"
+            android:title="Buka di aplikasi"
+            app:entries="@array/openapp_entries"
+            app:entryValues="@array/openapp_values"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="open_external_incognito"
+            android:summary="Tautan yang dibuka dari luar aplikasi selalu dibuka di tab samaran."
+            android:title="Buka tautan luar di mode samaran" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="swipe_tabs"
+            android:summary="Geser bilah alamat ke kiri atau kanan untuk berpindah tab."
+            android:title="Geser tab untuk beralih tab" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="hide_toolbar_scroll"
+            android:summary="Sembunyikan bilah alamat saat menggulir halaman ke bawah."
+            android:title="Gulir untuk sembunyikan bar atas" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="Unduhan"
+            app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="confirm_download"
+            android:summary="Tampilkan jendela konfirmasi dan nama berkas yang bisa diubah sebelum mengunduh."
+            android:title="Konfirmasi unduhan" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="ext_download"
+            android:summary="Hanya tautan yang dikirim. Tab samaran tetap memakai pengunduh bawaan."
+            android:title="Unduh dengan aplikasi lain" />
+        <com.ahoyaw.browserin.SliderPref
+            android:key="dl_parts"
+            android:title="Koneksi paralel per unduhan" />
+        <com.ahoyaw.browserin.SliderPref
+            android:key="dl_max"
+            android:title="Unduhan bersamaan" />
+        </PreferenceCategory>
+    </PreferenceScreen>
+    <PreferenceScreen
+        android:key="s_site"
+        android:summary="Izin, media, mode desktop"
+        android:title="Pengaturan situs"
+        app:icon="@drawable/ic_monitor">
+        <PreferenceCategory
+            android:title="Tampilan dan media"
+            app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="bg_media"
+            android:summary="Media tetap berjalan saat aplikasi di latar belakang. Situs tidak bisa mendeteksi atau menghentikannya."
+            android:title="Putar media di latar belakang" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="autoplay_allowed"
+            android:summary="Izinkan video dan audio diputar otomatis tanpa interaksi."
+            android:title="Putar otomatis media" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="desktop_mode"
+            android:summary="Minta versi desktop di semua situs."
+            android:title="Mode desktop" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="Izin"
+            app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="hw_cam"
+            android:summary="Situs boleh meminta kamera. Mati: ditolak tanpa bertanya."
+            android:title="Akses kamera" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="hw_mic"
+            android:summary="Situs boleh meminta mikrofon. Mati: ditolak tanpa bertanya."
+            android:title="Akses mikrofon" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="hw_geo"
+            android:summary="Situs boleh meminta lokasi. Mati: ditolak tanpa bertanya."
+            android:title="Akses lokasi" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="hw_motion"
+            android:summary="Akselerometer, giroskop, magnetometer, dan orientasi perangkat."
+            android:title="Sensor gerak" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="hw_light"
+            android:summary="Sensor cahaya sekitar (Ambient Light Sensor)."
+            android:title="Sensor cahaya" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="hw_usb"
+            android:summary="Izinkan situs mengakses perangkat USB."
+            android:title="USB" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="hw_serial"
+            android:summary="Izinkan situs mengakses port serial."
+            android:title="Serial" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="hw_hid"
+            android:summary="Izinkan situs mengakses perangkat Human Interface (HID)."
+            android:title="HID" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="hw_nfc"
+            android:summary="Izinkan situs membaca dan menulis tag NFC."
+            android:title="NFC" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="Pengecualian"
+            app:iconSpaceReserved="false">
+        <Preference
+            android:key="site_exceptions"
+            android:summary="Lihat dan hapus pengaturan khusus per situs."
+            android:title="Pengecualian situs" />
+        </PreferenceCategory>
+    </PreferenceScreen>
+    <PreferenceScreen
+        android:key="s_adblock"
+        android:summary="Tingkat blokir, daftar filter, aturan saya"
+        android:title="Blokir iklan"
+        app:icon="@drawable/ic_shield">
+        <PreferenceCategory
+            android:title="Pemblokiran"
+            app:iconSpaceReserved="false">
+        <ListPreference
+            android:defaultValue="2"
+            android:key="adblock_level"
+            android:title="Pemblokiran"
+            app:entries="@array/level_entries"
+            app:entryValues="@array/level_values"
+            app:useSimpleSummaryProvider="true" />
+<Preference
+                android:key="filter_lists"
+                android:title="Daftar filter" />
+        <Preference
+            android:key="my_rules"
+            android:summary="Aturan filter dan elemen buatan Anda sendiri."
+            android:title="Aturan saya" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="wait_filters"
+            android:summary="Tunda semua permintaan jaringan sampai daftar filter selesai dibangun, supaya iklan tidak lolos saat aplikasi baru dibuka."
+            android:title="Tunggu filter siap" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="block_popups"
+            android:title="Blokir jendela pop-up" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="Pembaruan"
+            app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="auto_update_lists"
+            android:summary="Perbarui daftar tiap 3 hari saat aplikasi dibuka."
+            android:title="Perbarui otomatis" />
+        </PreferenceCategory>
+    </PreferenceScreen>
+    <PreferenceScreen
+        android:key="s_privacy"
+        android:summary="JavaScript, pelacakan, DNS, hapus data"
+        android:title="Privasi"
+        app:icon="@drawable/ic_lock">
+        <PreferenceCategory
+            android:title="Pelacakan"
+            app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="do_not_track"
+            android:summary="Kirim header DNT dan Sec-GPC. Situs juga membaca sinyal ini lewat JavaScript."
+            android:title="Do Not Track" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="strip_params"
+            android:summary="Hapus utm_*, fbclid, gclid, dan sejenisnya dari tautan."
+            android:title="Bersihkan parameter pelacak" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="block_3p_cookies"
+            android:title="Blokir cookie pihak ketiga" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="js_enabled"
+            android:summary="Mematikan JavaScript menambah keamanan tetapi banyak situs rusak."
+            android:title="Aktifkan JavaScript" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="Identitas peramban"
+            app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="spoof_ua"
+            android:summary="Kirim User Agent generik tanpa model perangkat."
+            android:title="Samarkan User Agent" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="spoof_fp"
+            android:summary="Samarkan canvas, WebGL, jumlah core, memori, bahasa, baterai, dan koneksi."
+            android:title="Lindungi fingerprint" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="block_webgl"
+            android:summary="WebGL ditutup sepenuhnya. Situs 3D, peta, dan sebagian video akan terpengaruh. Matikan pengaturan ini jika ada yang tidak jalan."
+            android:title="Matikan WebGL" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="strip_headers"
+            android:summary="Hapus X-Requested-With dan batasi Referer."
+            android:title="Sembunyikan header" />
+        <ListPreference
+            android:defaultValue="strict-origin"
+            android:key="referrer_policy"
+            android:title="Kebijakan Referer"
+            app:entries="@array/referrer_entries"
+            app:entryValues="@array/referrer_values"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="spoof_tz"
+            android:summary="Laporkan zona waktu UTC ke situs."
+            android:title="Samarkan zona waktu" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="Jaringan"
+            app:iconSpaceReserved="false">
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="hide_ip"
+            android:summary="Blokir kebocoran IP lewat WebRTC, ping/prefetch latar belakang, dan header penerus IP."
+            android:title="Sembunyikan alamat IP" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="block_webrtc"
+            android:summary="Mencegah kebocoran IP. Panggilan video di web tidak berfungsi."
+            android:title="Blokir WebRTC" />
+        <ListPreference
+            android:defaultValue="adguard"
+            android:key="dns_preset"
+            android:title="Server DNS"
+            app:entries="@array/dns_entries"
+            app:entryValues="@array/dns_values" />
+        <Preference
+            android:key="dns_test"
+            android:summary="Uji server yang dipilih. DNS aman tidak punya cadangan ke DNS sistem."
+            android:title="Uji DNS" />
+        </PreferenceCategory>
+        <PreferenceCategory
+            android:title="Data dan layar"
+            app:iconSpaceReserved="false">
+        <Preference
+            android:key="site_data"
+            android:summary="Lihat dan hapus data situs yang tersimpan satu per satu."
+            android:title="Data situs" />
+        <Preference
+            android:key="clear_items"
+            android:summary="Data yang dibersihkan tiap aplikasi ditutup."
+            android:title="Hapus otomatis saat keluar" />
+        <Preference
+            android:key="clear_now"
+            android:title="Hapus data penjelajahan" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="block_screenshots"
+            android:summary="Cegah tangkapan layar dan pratinjau di daftar aplikasi."
+            android:title="Lindungi layar" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="allow_incognito_screenshots"
+            android:summary="Izinkan tangkapan layar dan pratinjau saat berada di tab samaran."
+            android:title="Izinkan screenshot di mode samaran" />
+        </PreferenceCategory>
+    </PreferenceScreen>
+    <Preference
+        android:key="about"
+        android:layout="@layout/pref_about"
+        android:persistent="false"
+        android:selectable="false" />
+</PreferenceScreen>
