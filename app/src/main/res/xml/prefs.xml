@@ -190,6 +190,10 @@
             android:key="my_rules"
             android:summary="Aturan filter dan elemen buatan Anda sendiri."
             android:title="Aturan saya" />
+        <Preference
+            android:key="adblock_sites"
+            android:summary="Lihat dan reset pilihan blokir iklan per situs."
+            android:title="Pengecualian blokir iklan" />
         <SwitchPreferenceCompat
             android:defaultValue="true"
             android:key="wait_filters"
@@ -312,6 +316,10 @@
         <Preference
             android:key="clear_now"
             android:title="Hapus data penjelajahan" />
+        <Preference
+            android:key="whitelist"
+            android:summary="Situs yang cookie dan penyimpanannya dipertahankan saat data dihapus."
+            android:title="Daftar putih" />
         <SwitchPreferenceCompat
             android:defaultValue="false"
             android:key="block_screenshots"

@@ -11,6 +11,8 @@ import android.widget.EditText
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.ImageView
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
@@ -22,10 +24,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.DateFormat
 import java.util.Date
 
-/**
- * Editor dua daftar: daftar filter (mode "filters") dan elemen yang diblokir pengguna (mode "rules").
- * Daftar yang sudah diterapkan di atas, kolom tambah tetap di bawah.
- */
+/** Editor daftar filter (mode "filters"), aturan pengguna (mode "rules"), dan daftar putih (mode "white"). */
 class ListEditorActivity : AppCompatActivity() {
     private class Row(val title: String, val sub: String, val key: String, val value: String)
 
@@ -44,18 +43,22 @@ class ListEditorActivity : AppCompatActivity() {
     private lateinit var adapter: RecyclerView.Adapter<VH>
     private lateinit var empty: TextView
     private var filters = true
+    private var white = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (Prefs.blockScreenshots) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        filters = intent.getStringExtra("mode") != "rules"
+        val mode = intent.getStringExtra("mode")
+        white = mode == "white"
+        filters = mode != "rules" && !white
         setContentView(R.layout.activity_list_editor)
         setSupportActionBar(findViewById<MaterialToolbar>(R.id.toolbar))
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        title = if (filters) "Daftar filter" else "Aturan saya"
+        title = if (white) "Daftar putih" else if (filters) "Daftar filter" else "Aturan saya"
 
         empty = findViewById(R.id.tvEditorEmpty)
-        empty.text = if (filters) "Belum ada daftar filter" else "Belum ada aturan"
+        empty.text = if (white) "Belum ada situs" else if (filters) "Belum ada daftar filter" else "Belum ada aturan"
+        if (white) findViewById<View>(R.id.addBar).visibility = View.GONE
         val et = findViewById<EditText>(R.id.etAdd)
         et.hint = if (filters) "Tambah URL daftar filter (https)" else "situs##selektor, selektor, atau ||domain^"
         if (!filters) et.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
@@ -130,6 +133,10 @@ class ListEditorActivity : AppCompatActivity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        if (white) {
+            menu.add(0, 3, 0, "Tambah domain")
+            return true
+        }
         if (!filters) return false
         menu.add(0, 1, 0, "Hapus data filter").setIcon(R.drawable.ic_trash)
             .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
@@ -166,6 +173,7 @@ class ListEditorActivity : AppCompatActivity() {
                     Net.io.execute { AdBlocker.update(app) }
                 }
             }
+            3 -> askWhite(null)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -180,7 +188,11 @@ class ListEditorActivity : AppCompatActivity() {
 
     private fun reload() {
         rows.clear()
-        if (filters) {
+        if (white) {
+            for (e in Whitelist.list()) {
+                rows.add(Row(e, if (e.startsWith("*.")) "Domain dan semua subdomain" else "Domain ini saja", "", e))
+            }
+        } else if (filters) {
             for (u in Prefs.filterUrls) {
                 val name = AdBlocker.listTitle(this, u) ?: fallbackName(u)
                 rows.add(Row(name, u, u, u))
@@ -239,7 +251,40 @@ class ListEditorActivity : AppCompatActivity() {
 
     // ------------------------------------------------------------ ubah dan hapus
 
+    private fun askWhite(old: String?) {
+        val et = EditText(this)
+        et.hint = "google.com"
+        et.setText(old?.removePrefix("*."))
+        et.setSingleLine()
+        et.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
+        val group = RadioGroup(this)
+        val (all, one) = listOf("Domain dan semua subdomain", "Domain ini saja").map { label ->
+            RadioButton(this).also {
+                it.id = View.generateViewId()
+                it.text = label
+                group.addView(it)
+            }
+        }
+        group.check(if (old == null || old.startsWith("*.")) all.id else one.id)
+        val box = Ui.fields(this, null, et)
+        box.addView(group)
+        MaterialAlertDialogBuilder(this)
+            .setTitle(if (old == null) "Tambah domain" else "Ubah domain")
+            .setView(box)
+            .setPositiveButton("Simpan") { _, _ ->
+                val d = Whitelist.normalize(et.text.toString())
+                if (d == null) toast("Domain tidak valid")
+                else {
+                    val rest = Whitelist.list().filter { it != old && it.removePrefix("*.") != d }
+                    Whitelist.save(rest + if (group.checkedRadioButtonId == all.id) "*.$d" else d)
+                    reload()
+                }
+            }
+            .setNegativeButton("Batal", null).show()
+    }
+
     private fun askEdit(r: Row) {
+        if (white) return askWhite(r.value)
         val et = EditText(this)
         et.setText(r.value)
         et.setSingleLine(false)
@@ -279,10 +324,13 @@ class ListEditorActivity : AppCompatActivity() {
 
     private fun confirmDelete(r: Row) {
         MaterialAlertDialogBuilder(this)
-            .setTitle(if (filters) "Hapus daftar ini?" else "Hapus aturan ini?")
+            .setTitle(if (white) "Hapus dari daftar putih?" else if (filters) "Hapus daftar ini?" else "Hapus aturan ini?")
             .setMessage(r.title + "\n" + r.sub)
             .setPositiveButton("Hapus") { _, _ ->
-                if (filters) {
+                if (white) {
+                    Whitelist.save(Whitelist.list() - r.value)
+                    reload()
+                } else if (filters) {
                     saveFilters(Prefs.filterUrls.filter { it != r.value })
                     AdBlocker.forget(this, r.value)
                     AdBlocker.reload(this)

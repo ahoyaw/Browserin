@@ -1174,8 +1174,9 @@ object SiteRules {
         val p = h.split('.')
         if (p.size <= 2) return h
         val sld = p[p.size - 2]
-        val three = p.last().length == 2 &&
-            sld in setOf("co", "com", "net", "org", "gov", "edu", "ac", "or", "go", "ne", "web", "my", "sch", "biz", "desa", "mil")
+        val tld = p.last()
+        val three = tld.length == 2 && (sld in setOf("co", "com", "net", "org", "gov", "edu", "ac", "or", "go", "ne") ||
+            tld == "id" && sld in setOf("web", "my", "sch", "biz", "desa", "mil"))
         return p.takeLast(if (three) 3 else 2).joinToString(".")
     }
 

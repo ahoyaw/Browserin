@@ -38,6 +38,7 @@ Browser Android berbasis WebView yang berfokus pada privasi, dengan pemblokir ik
 - Data situs dikelompokkan per situs.
 - Pilihan data yang dihapus saat keluar atau sekarang.
 - Data situs di markah dipertahankan kecuali dipilih untuk dihapus.
+- Daftar putih mempertahankan cookie dan penyimpanan per domain atau beserta subdomainnya.
 
 ## Lainnya
 - Pengaturan kamera, mikrofon, lokasi, putar otomatis, mode desktop, JavaScript, pop-up, dan blokir iklan per situs.

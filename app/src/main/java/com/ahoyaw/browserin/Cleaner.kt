@@ -85,7 +85,7 @@ object Cleaner {
 
         val clearCookies = "cookies" in items
         val clearStorage = "storage" in items
-        if (clearCookies || clearStorage) SiteData.clear(ctx, protectedSites, clearCookies, clearStorage)
+        if (clearCookies || clearStorage) SiteData.clear(ctx, protectedSites, Whitelist.list(), clearCookies, clearStorage)
         if ("cache" in items) {
             wv?.clearCache(true)
             ctx.cacheDir.listFiles()?.forEach { it.deleteRecursively() }

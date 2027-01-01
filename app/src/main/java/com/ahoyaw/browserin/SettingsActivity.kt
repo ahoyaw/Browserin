@@ -85,26 +85,19 @@ class SettingsFragment : PreferenceFragmentCompat() {
             true
         }
 
+        findPreference<Preference>("whitelist")?.setOnPreferenceClickListener {
+            startActivity(Intent(requireContext(), ListEditorActivity::class.java).putExtra("mode", "white"))
+            true
+        }
+
         findPreference<Preference>("site_exceptions")?.setOnPreferenceClickListener {
-            val sites = (SiteSettings.sites() + SiteRules.levelSites()).distinct().sorted()
-            if (sites.isEmpty()) {
-                toast("Belum ada pengecualian")
-            } else {
-                val checked = BooleanArray(sites.size)
-                MaterialAlertDialogBuilder(requireContext()).setTitle("Pilih untuk direset")
-                    .setMultiChoiceItems(
-                        sites.map { s ->
-                            val level = SiteRules.levelOverride(s)
-                            if (level == null) s else "$s: blokir ${AdLevels.name(level)}"
-                        }.toTypedArray(), checked
-                    ) { _, i, c -> checked[i] = c }
-                    .setPositiveButton("Reset") { _, _ ->
-                        sites.forEachIndexed { i, s -> if (checked[i]) {
-                            SiteSettings.reset(s)
-                            SiteRules.setLevel(s, -1)
-                        } }
-                    }
-                    .setNegativeButton("Batal", null).show()
+            askReset(SiteSettings.sites(), { it }) { SiteSettings.reset(it) }
+            true
+        }
+
+        findPreference<Preference>("adblock_sites")?.setOnPreferenceClickListener {
+            askReset(SiteRules.levelSites().sorted(), { "$it: blokir ${AdLevels.name(SiteRules.levelOverride(it) ?: 2)}" }) {
+                SiteRules.setLevel(it, -1)
             }
             true
         }
@@ -144,6 +137,16 @@ class SettingsFragment : PreferenceFragmentCompat() {
             }
             true
         }
+    }
+
+    /** Dialog pilih situs untuk dikembalikan ke pengaturan umum. */
+    private fun askReset(sites: List<String>, label: (String) -> String, reset: (String) -> Unit) {
+        if (sites.isEmpty()) return toast("Belum ada pengecualian")
+        val checked = BooleanArray(sites.size)
+        MaterialAlertDialogBuilder(requireContext()).setTitle("Pilih untuk direset")
+            .setMultiChoiceItems(sites.map(label).toTypedArray(), checked) { _, i, c -> checked[i] = c }
+            .setPositiveButton("Reset") { _, _ -> sites.filterIndexed { i, _ -> checked[i] }.forEach(reset) }
+            .setNegativeButton("Batal", null).show()
     }
 
     override fun onDisplayPreferenceDialog(preference: Preference) {

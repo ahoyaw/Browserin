@@ -135,7 +135,9 @@ object SiteData {
         cm.setCookie(url, "$base; Secure; SameSite=None; Partitioned")
     }
 
-    private fun expireHostCookies(cm: CookieManager, host: String, keys: List<CookieKey>) {
+    private fun expireHostCookies(
+        cm: CookieManager, host: String, keys: List<CookieKey>, kept: (String) -> Boolean = { false }
+    ) {
         for (k in keys) {
             val cleanHost = k.hostKey.trimStart('.')
             val path = k.path.ifEmpty { "/" }
@@ -143,7 +145,7 @@ object SiteData {
             expireCookie(cm, "https://$cleanHost$path", k.name, path, dom)
             if (!k.secure) expireCookie(cm, "http://$cleanHost$path", k.name, path, dom)
         }
-        val parent = SiteRules.site(host).takeIf { it.isNotEmpty() && it != host }
+        val parent = SiteRules.site(host).takeIf { it.isNotEmpty() && it != host && !kept(it) }
         for (base in listOf(host, "www.$host")) {
             for (scheme in listOf("https", "http")) {
                 val raw = cm.getCookie("$scheme://$base") ?: continue
@@ -187,12 +189,12 @@ object SiteData {
         cm.flush()
     }
 
-    /** Hapus cookie dan penyimpanan semua situs, kecuali situs dalam keep. */
-    fun clear(ctx: Context, keep: Set<String>, cookies: Boolean, storage: Boolean) {
+    /** Hapus cookie dan penyimpanan semua situs, kecuali situs di keepSites dan host di daftar putih. */
+    fun clear(ctx: Context, keepSites: Set<String>, white: List<String>, cookies: Boolean, storage: Boolean) {
         val ws = WebStorage.getInstance()
         val cm = CookieManager.getInstance()
         val full = cookies && storage && fullDelete
-        if (keep.isEmpty()) {
+        if (keepSites.isEmpty() && white.isEmpty()) {
             if (full) {
                 WebStorageCompat.deleteBrowsingData(ws) {}
             } else {
@@ -201,7 +203,10 @@ object SiteData {
             }
             return
         }
-        fun isProtected(host: String) = host.isNotEmpty() && SiteRules.site(host) in keep
+        fun isProtected(host: String) =
+            host.isNotEmpty() && (SiteRules.site(host) in keepSites || Whitelist.matches(host, white))
+        // Situs yang memuat entri daftar putih dihapus per host.
+        val partial = white.mapTo(HashSet()) { SiteRules.site(it.removePrefix("*.")) }
         cm.flush()
         val app = ctx.applicationContext
         val main = Handler(Looper.getMainLooper())
@@ -213,12 +218,12 @@ object SiteData {
                 main.post {
                     val hosts = (keys.keys + visited + origins.map { hostOf(it) })
                         .filter { it.isNotEmpty() && !isProtected(it) }.distinct()
-                    if (full) {
-                        for (h in hosts) deleteSite(ws, h)
-                    } else {
-                        if (storage) for (o in origins) if (!isProtected(hostOf(o))) ws.deleteOrigin(o)
-                        if (cookies) for (h in hosts) expireHostCookies(cm, h, keys[h].orEmpty())
+                    val whole = if (full) hosts.filter { SiteRules.site(it) !in partial }.toSet() else emptySet()
+                    for (h in whole) deleteSite(ws, h)
+                    if (storage) for (o in origins) hostOf(o).let {
+                        if (it !in whole && !isProtected(it)) ws.deleteOrigin(o)
                     }
+                    if (cookies) for (h in hosts) if (h !in whole) expireHostCookies(cm, h, keys[h].orEmpty(), ::isProtected)
                     cm.flush()
                 }
             }
