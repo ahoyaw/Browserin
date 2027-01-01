@@ -11,15 +11,24 @@ object Whitelist {
     fun save(items: List<String>) =
         Prefs.sp.edit().putString("whitelist", items.sortedBy { it.removePrefix("*.") }.joinToString("\n")).apply()
 
-    /** Ambil nama domain dari masukan, atau null bila tidak valid. */
-    fun normalize(raw: String): String? {
-        val h = raw.trim().lowercase().substringAfter("://").substringBefore('/').substringBefore(':')
-            .removePrefix("*.").removePrefix("www.")
-        return try {
-            IDN.toASCII(h).takeIf { valid.matches(it) }
+    /** Ambil entri dari masukan, atau null bila domain tidak valid. */
+    fun parse(raw: String): String? {
+        val s = raw.trim().lowercase().replace("*. ", "*.").substringAfter("://").substringBefore('/').substringBefore(':')
+        val d = try {
+            IDN.toASCII(s.removePrefix("*.").removePrefix("www."))
         } catch (e: IllegalArgumentException) {
-            null
+            return null
         }
+        return if (!valid.matches(d)) null else if (s.startsWith("*.")) "*.$d" else d
+    }
+
+    /** Simpan entri, menggantikan old dan entri berdomain sama. Hasil false bila sudah ada. */
+    fun add(entry: String, old: String? = null): Boolean {
+        val items = list()
+        if (entry in items && entry != old) return false
+        val base = entry.removePrefix("*.")
+        save(items.filter { it != old && it.removePrefix("*.") != base } + entry)
+        return true
     }
 
     /** Cek apakah host dilindungi oleh salah satu entri. */

@@ -3936,6 +3936,19 @@ class MainActivity : AppCompatActivity() {
 
     // ---------------------------------------------------------------- menu
 
+    /** Tambahkan situs yang sedang dibuka ke daftar putih. */
+    private fun addWhitelist() {
+        val host = cur.host.lowercase().removePrefix("www.")
+        if (host.isEmpty()) return
+        val picks = listOfNotNull(host, "*.${SiteRules.site(host)}".takeUnless { host.last().isDigit() })
+        val labels = picks.map { (if (it.startsWith("*.")) "Semua subdomain: " else "Domain ini saja: ") + it }
+        MaterialAlertDialogBuilder(dlgCtx()).setTitle("Tambah ke daftar putih")
+            .setItems(labels.toTypedArray()) { _, i ->
+                msg(if (Whitelist.add(picks[i])) "Ditambahkan ke daftar putih" else "Domain sudah ada")
+            }
+            .setNegativeButton("Batal", null).show()
+    }
+
     private fun showMenu() {
         if (tabs.isEmpty()) return
         val ctx = dlgCtx()
@@ -4069,6 +4082,7 @@ class MainActivity : AppCompatActivity() {
         val g2 = group()
         row(g2, R.drawable.ic_monitor, "Mode desktop", if (desk) "Aktif" else "Mati", false) { toggleDesktop() }
         if (!cur.priv) row(g2, R.drawable.ic_target, "Pilih elemen untuk diblokir", null, false, hasPage) { startPick() }
+        if (!cur.priv) row(g2, R.drawable.ic_lock, "Tambah ke daftar putih", null, false, hasWeb) { addWhitelist() }
         row(g2, R.drawable.ic_trash, "Hapus data penjelajahan", null, false) { clearNow() }
 
         val g3 = group()

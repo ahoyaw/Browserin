@@ -11,8 +11,6 @@ import android.widget.EditText
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.ImageView
-import android.widget.RadioButton
-import android.widget.RadioGroup
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
@@ -58,10 +56,9 @@ class ListEditorActivity : AppCompatActivity() {
 
         empty = findViewById(R.id.tvEditorEmpty)
         empty.text = if (white) "Belum ada situs" else if (filters) "Belum ada daftar filter" else "Belum ada aturan"
-        if (white) findViewById<View>(R.id.addBar).visibility = View.GONE
         val et = findViewById<EditText>(R.id.etAdd)
-        et.hint = if (filters) "Tambah URL daftar filter (https)" else "situs##selektor, selektor, atau ||domain^"
-        if (!filters) et.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+        et.hint = if (white) "google.com atau *.google.com" else if (filters) "Tambah URL daftar filter (https)" else "situs##selektor, selektor, atau ||domain^"
+        if (!filters && !white) et.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
 
         adapter = object : RecyclerView.Adapter<VH>() {
             override fun onCreateViewHolder(p: ViewGroup, t: Int) =
@@ -133,10 +130,6 @@ class ListEditorActivity : AppCompatActivity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        if (white) {
-            menu.add(0, 3, 0, "Tambah domain")
-            return true
-        }
         if (!filters) return false
         menu.add(0, 1, 0, "Hapus data filter").setIcon(R.drawable.ic_trash)
             .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
@@ -173,7 +166,6 @@ class ListEditorActivity : AppCompatActivity() {
                     Net.io.execute { AdBlocker.update(app) }
                 }
             }
-            3 -> askWhite(null)
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -219,7 +211,18 @@ class ListEditorActivity : AppCompatActivity() {
         return if (u.length > 12 && !u.contains(' ') && u.contains('.')) u else null
     }
 
+    private fun saveWhite(text: String, old: String? = null): Boolean {
+        val entry = Whitelist.parse(text)
+        if (entry != null && Whitelist.add(entry, old)) {
+            reload()
+            return true
+        }
+        toast(if (entry == null) "Domain tidak valid" else "Domain sudah ada")
+        return false
+    }
+
     private fun add(text: String): Boolean {
+        if (white) return saveWhite(text)
         if (filters) {
             val u = normUrl(text)
             if (u == null) {
@@ -251,52 +254,21 @@ class ListEditorActivity : AppCompatActivity() {
 
     // ------------------------------------------------------------ ubah dan hapus
 
-    private fun askWhite(old: String?) {
-        val et = EditText(this)
-        et.hint = "google.com"
-        et.setText(old?.removePrefix("*."))
-        et.setSingleLine()
-        et.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
-        val group = RadioGroup(this)
-        val (all, one) = listOf("Domain dan semua subdomain", "Domain ini saja").map { label ->
-            RadioButton(this).also {
-                it.id = View.generateViewId()
-                it.text = label
-                group.addView(it)
-            }
-        }
-        group.check(if (old == null || old.startsWith("*.")) all.id else one.id)
-        val box = Ui.fields(this, null, et)
-        box.addView(group)
-        MaterialAlertDialogBuilder(this)
-            .setTitle(if (old == null) "Tambah domain" else "Ubah domain")
-            .setView(box)
-            .setPositiveButton("Simpan") { _, _ ->
-                val d = Whitelist.normalize(et.text.toString())
-                if (d == null) toast("Domain tidak valid")
-                else {
-                    val rest = Whitelist.list().filter { it != old && it.removePrefix("*.") != d }
-                    Whitelist.save(rest + if (group.checkedRadioButtonId == all.id) "*.$d" else d)
-                    reload()
-                }
-            }
-            .setNegativeButton("Batal", null).show()
-    }
-
     private fun askEdit(r: Row) {
-        if (white) return askWhite(r.value)
         val et = EditText(this)
         et.setText(r.value)
         et.setSingleLine(false)
         et.maxLines = 4
         et.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
         MaterialAlertDialogBuilder(this)
-            .setTitle(if (filters) "Ubah URL" else "Ubah aturan")
+            .setTitle(if (white) "Ubah domain" else if (filters) "Ubah URL" else "Ubah aturan")
             .setView(Ui.fields(this, if (filters) r.title else r.sub, et))
             .setPositiveButton("Simpan") { _, _ ->
                 val t = et.text.toString().trim()
                 if (t == r.value) return@setPositiveButton
-                if (filters) {
+                if (white) {
+                    saveWhite(t, r.value)
+                } else if (filters) {
                     val u = normUrl(t)
                     val cur = Prefs.filterUrls
                     if (u == null) toast("URL tidak valid")
