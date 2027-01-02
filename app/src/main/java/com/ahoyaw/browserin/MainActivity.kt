@@ -528,10 +528,21 @@ class MainActivity : AppCompatActivity() {
                 Net.io.execute { AdBlocker.updateIfStale(applicationContext) }
             }
         }
-        if (Prefs.clearOnExit) {
-            startService(Intent(this, ClearDataService::class.java))
-        } else {
-            stopService(Intent(this, ClearDataService::class.java))
+        syncExitService()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) syncExitService()
+    }
+
+    /** Jalankan atau hentikan layanan hapus saat keluar. Penolakan sistem dicoba lagi saat jendela fokus. */
+    private fun syncExitService() {
+        val i = Intent(this, ClearDataService::class.java)
+        if (!Prefs.clearOnExit) stopService(i)
+        else try {
+            startService(i)
+        } catch (e: IllegalStateException) {
         }
     }
 
@@ -734,7 +745,7 @@ class MainActivity : AppCompatActivity() {
             return
         }
         val saved = CrashReport.savedName(this) ?: CrashReport.export(this, text)
-        val where = if (saved != null) "Tersimpan di Download/Browserin/$saved"
+        val where = if (saved != null) "Tersimpan di Download/$saved"
         else "Gagal menyimpan ke Download. Dicoba lagi nanti."
         val shown = if (text.length > 6000) text.take(2000) + "\n...\n" + text.takeLast(4000) else text
         // Lepas penanda laporan crash internal setelah file berhasil diekspor.

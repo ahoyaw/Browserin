@@ -56,12 +56,12 @@ object Downloads {
     fun cleanName(name: String) = name.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), "_")
         .trim().trimStart('.').take(150).ifBlank { "unduhan" }
 
-    /** Buat berkas tertunda di folder unduhan aplikasi. */
+    /** Buat berkas tertunda di folder Download. */
     fun pending(ctx: Context, name: String, mime: String): Uri? {
         val cv = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)
             put(MediaStore.MediaColumns.MIME_TYPE, mime)
-            put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Browserin")
+            put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
             put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
         return ctx.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv)

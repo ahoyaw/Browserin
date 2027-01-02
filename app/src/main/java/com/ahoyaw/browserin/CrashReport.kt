@@ -14,7 +14,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** Menyimpan laporan crash sebagai file di Download/Browserin. */
+/** Menyimpan laporan crash sebagai file di folder Download. */
 object CrashReport {
     // Menyamarkan URL di laporan.
     private val urlPattern = Regex("""\b(?:https?|wss?|file|content)://\S+""", RegexOption.IGNORE_CASE)
@@ -100,7 +100,7 @@ object CrashReport {
             val values = ContentValues().apply {
                 put(MediaStore.MediaColumns.DISPLAY_NAME, name)
                 put(MediaStore.MediaColumns.MIME_TYPE, "text/plain")
-                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Browserin")
+                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
                 put(MediaStore.MediaColumns.IS_PENDING, 1)
             }
             val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return null
